@@ -274,7 +274,7 @@ The final report will follow **NeurIPS 2024** format with sections:
 8. **Conclusion** (summary, future work)
 9. **References**
 
-**Template:** https://www.overleaf.com/latex/templates/neurips-2024/tpsbbrdqcmsh
+**Project Report:** [https://www.overleaf.com/latex/templates/neurips-2024/tpsbbrdqcmsh](https://www.overleaf.com/read/dzhwtkjpthmq#ce4e73)
 
 ---
 
