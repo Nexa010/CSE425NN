@@ -1,6 +1,5 @@
 """
-STEP 1: Load English Songs from Million Song Dataset
-Run this first to make sure everything works!
+Load English Songs from Million Song Dataset
 """
 
 import os
@@ -11,7 +10,7 @@ from pathlib import Path
 
 def load_mxm_lyrics(train_path, test_path):
     """Load musiXmatch lyrics files"""
-    print("📖 Loading English lyrics...")
+    print(" Loading English lyrics...")
     
     # Read training file
     with open(train_path, 'r', encoding='utf-8', errors='ignore') as f:
@@ -51,7 +50,7 @@ def load_mxm_lyrics(train_path, test_path):
         }
     
     # Add test file
-    print("📖 Loading test lyrics...")
+    print(" Loading test lyrics...")
     with open(test_path, 'r', encoding='utf-8', errors='ignore') as f:
         lines = f.readlines()
     
@@ -80,7 +79,7 @@ def load_mxm_lyrics(train_path, test_path):
             'word_counts': word_counts
         }
     
-    print(f"✅ Loaded {len(lyrics_dict)} songs with lyrics")
+    print(f" Loaded {len(lyrics_dict)} songs with lyrics")
     return lyrics_dict, vocab
 
 def find_h5_files(msd_folder):
@@ -91,7 +90,7 @@ def find_h5_files(msd_folder):
     msd_path = Path(msd_folder)
     
     if not msd_path.exists():
-        print(f"❌ ERROR: Folder not found: {msd_path}")
+        print(f" ERROR: Folder not found: {msd_path}")
         print(f"   Please check if MillionSongSubset is extracted correctly")
         return []
     
@@ -100,7 +99,7 @@ def find_h5_files(msd_folder):
             if file.endswith('.h5'):
                 h5_files.append(os.path.join(root, file))
     
-    print(f"✅ Found {len(h5_files)} audio files")
+    print(f" Found {len(h5_files)} audio files")
     return h5_files
 
 def extract_features_from_h5(h5_path):
@@ -188,7 +187,7 @@ def extract_features_from_h5(h5_path):
                 'timbre_std': timbre_std.tolist()
             }
     except Exception as e:
-        print(f"⚠️ Error reading {h5_path}: {e}")
+        print(f" Error reading {h5_path}: {e}")
         return None
 
 def create_english_dataset(msd_folder, lyrics_train, lyrics_test, output_csv):
@@ -204,11 +203,11 @@ def create_english_dataset(msd_folder, lyrics_train, lyrics_test, output_csv):
     h5_files = find_h5_files(msd_folder)
     
     if len(h5_files) == 0:
-        print("❌ No audio files found! Please check your folder structure.")
+        print(" No audio files found! Please check your folder structure.")
         return None, None
     
     # Step 3: Extract features and match with lyrics
-    print("\n🎵 Processing audio files and matching with lyrics...")
+    print("\n Processing audio files and matching with lyrics...")
     
     all_songs = []
     matched_count = 0
@@ -255,7 +254,7 @@ def create_english_dataset(msd_folder, lyrics_train, lyrics_test, output_csv):
     
     # Summary
     print("\n" + "="*60)
-    print("✅ ENGLISH DATASET CREATED!")
+    print(" ENGLISH DATASET CREATED!")
     print("="*60)
     print(f"Total songs processed: {len(df)}")
     print(f"Songs with lyrics: {matched_count} ({matched_count/len(df)*100:.1f}%)")
@@ -274,7 +273,7 @@ def create_english_dataset(msd_folder, lyrics_train, lyrics_test, output_csv):
 
 # ============ MAIN EXECUTION ============
 if __name__ == "__main__":
-    print("\n🚀 STARTING DATA LOADING PROCESS\n")
+    print("\n STARTING DATA LOADING PROCESS\n")
     
     # TODO: UPDATE THESE PATHS TO MATCH YOUR FOLDER STRUCTURE
     MSD_FOLDER = 'MillionSongSubset'  # Folder containing the MSD .h5 files
@@ -285,24 +284,24 @@ if __name__ == "__main__":
     # Check if files exist
     print("Checking files...")
     if not os.path.exists(MSD_FOLDER):
-        print(f"❌ ERROR: Folder '{MSD_FOLDER}' not found!")
+        print(f" ERROR: Folder '{MSD_FOLDER}' not found!")
         print("   Please make sure MillionSongSubset is extracted in this folder.")
         exit(1)
     
     if not os.path.exists(LYRICS_TRAIN):
-        print(f"❌ ERROR: File '{LYRICS_TRAIN}' not found!")
+        print(f" ERROR: File '{LYRICS_TRAIN}' not found!")
         exit(1)
     
     if not os.path.exists(LYRICS_TEST):
-        print(f"❌ ERROR: File '{LYRICS_TEST}' not found!")
+        print(f" ERROR: File '{LYRICS_TEST}' not found!")
         exit(1)
     
-    print("✅ All files found!\n")
+    print(" All files found!\n")
     
     # Create dataset
     df, vocab = create_english_dataset(MSD_FOLDER, LYRICS_TRAIN, LYRICS_TEST, OUTPUT_CSV)
     
     if df is not None:
-        print("\n🎉 SUCCESS! Now you can:")
+        print("\n SUCCESS! Now you can:")
         print("   1. Check 'english_songs.csv' to see your data")
         print("   2. Filter to only songs with lyrics for your VAE")
