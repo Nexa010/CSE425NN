@@ -1,6 +1,5 @@
 """
-STEP 1: Convert Excel files to CSV
-This makes them easier to work with
+ Convert Excel files to CSV
 """
 
 import pandas as pd
@@ -77,9 +76,7 @@ except Exception as e:
     print(f" Error: {e}")
 
 print("\n" + "="*60)
-print("STEP 1 COMPLETE!")
+print("COMPLETE!")
 print("="*60)
-print("\nWhat you should have now:")
 print("  ✓ bangla_lyrics.csv")
 print("  ✓ bangla_music.csv")
-print("\nNext: Run step2_check_english.py")
