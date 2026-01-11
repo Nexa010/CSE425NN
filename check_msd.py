@@ -1,6 +1,3 @@
-"""
-Check what's inside MillionSongSubset folder
-"""
 
 import os
 from pathlib import Path

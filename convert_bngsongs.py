@@ -1,6 +1,3 @@
-"""
- Convert Excel files to CSV
-"""
 
 import pandas as pd
 import os
